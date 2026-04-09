@@ -2,82 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Homepage -->
-  <url><loc>https://whatchan.co.uk/bulgarian/index.html</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://bg60day.com/index.html</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
 
   <!-- Module overviews -->
-  <url><loc>https://whatchan.co.uk/bulgarian/module01.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/module02.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/module03.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bg60day.com/module01.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bg60day.com/module02.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bg60day.com/module03.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- A1 - Module 1: Days 01-20 -->
-  <url><loc>https://whatchan.co.uk/bulgarian/day01.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day02.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day03.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day04.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day05.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day06.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day07.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day08.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day09.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day10.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day11.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day12.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day13.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day14.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day15.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day16.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day17.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day18.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day19.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day20.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day01.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://bg60day.com/day02.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day03.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day04.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day05.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day06.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day07.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day08.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day09.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day10.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day11.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day12.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day13.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day14.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day15.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day16.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day17.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day18.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day19.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day20.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- A2 - Module 2: Days 21-35 -->
-  <url><loc>https://whatchan.co.uk/bulgarian/day21.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day22.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day23.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day24.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day25.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day26.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day27.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day28.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day29.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day30.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day31.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day32.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day33.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day34.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day35.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day21.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day22.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day23.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day24.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day25.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day26.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day27.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day28.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day29.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day30.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day31.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day32.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day33.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day34.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day35.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- B1 - Module 3: Days 36-60 -->
-  <url><loc>https://whatchan.co.uk/bulgarian/day36.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day37.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day38.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day39.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day40.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day41.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day42.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day43.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day44.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day45.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day46.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day47.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day48.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day49.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day50.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day51.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day52.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day53.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day54.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day55.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day56.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day57.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day58.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day59.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/day60.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day36.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day37.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day38.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day39.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day40.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day41.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day42.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day43.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day44.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day45.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day46.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day47.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day48.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day49.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day50.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day51.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day52.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day53.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day54.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day55.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day56.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day57.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day58.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day59.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bg60day.com/day60.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- Exam and supplementary -->
-  <url><loc>https://whatchan.co.uk/bulgarian/exam-b1.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/media.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://whatchan.co.uk/bulgarian/feedback.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://bg60day.com/exam-b1.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bg60day.com/media.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bg60day.com/feedback.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 
 </urlset>
