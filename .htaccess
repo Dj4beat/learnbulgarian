@@ -1,34 +1,91 @@
-# 1. AUTHENTICATION FIX - For your automation
+Options -Indexes
+
+Redirect 301 /module04.html /day16.html
+Redirect 301 /module05.html /day21.html
+Redirect 301 /module06.html /day26.html
+Redirect 301 /module07.html /day31.html
+Redirect 301 /module08.html /day36.html
+Redirect 301 /module09.html /day41.html
+Redirect 301 /module10.html /day46.html
+Redirect 301 /module11.html /day51.html
+Redirect 301 /module12.html /day56.html
+Redirect 301 /module13.html /exam-b1.html
+Redirect 301 /module14.html /media.html
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Preserve Authorization headers for any automation or form endpoints.
 RewriteCond %{HTTP:Authorization} ^(.*)
-RewriteRule ^(.*) - [E=HTTP_AUTHORIZATION:%1]
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%1]
+
+# The public canonical host is https://bg60day.com.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.bg60day\.com$ [NC]
+RewriteRule ^ https://bg60day.com%{REQUEST_URI} [L,R=301]
+
+# Avoid homepage duplicate URLs.
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://bg60day.com/ [L,R=301]
+
+# Redirect retired module URLs to the closest current lesson page.
+RewriteRule ^module04\.html$ /day16.html [R=301,L]
+RewriteRule ^module05\.html$ /day21.html [R=301,L]
+RewriteRule ^module06\.html$ /day26.html [R=301,L]
+RewriteRule ^module07\.html$ /day31.html [R=301,L]
+RewriteRule ^module08\.html$ /day36.html [R=301,L]
+RewriteRule ^module09\.html$ /day41.html [R=301,L]
+RewriteRule ^module10\.html$ /day46.html [R=301,L]
+RewriteRule ^module11\.html$ /day51.html [R=301,L]
+RewriteRule ^module12\.html$ /day56.html [R=301,L]
+RewriteRule ^module13\.html$ /exam-b1.html [R=301,L]
+RewriteRule ^module14\.html$ /media.html [R=301,L]
+RewriteRule ^module[0-9]+_proof\.html$ - [G,L]
+
+# Retired local/back-up copies should not be indexed as duplicate content.
+RewriteRule ^PROJECT_INFO\.html$ - [G,L]
+RewriteRule ^bulgarian-course-redesign-plan\.html$ - [G,L]
+RewriteRule ^Not[[:space:]]Needed(/|$) - [G,L]
+RewriteRule ^Not%20Needed(/|$) - [G,L]
+RewriteRule ^backup(/|$) - [G,L]
+RewriteRule ^Old[[:space:]]Files[[:space:]]not[[:space:]]in[[:space:]]use(/|$) - [G,L]
+RewriteRule ^Old%20Files%20not%20in%20use(/|$) - [G,L]
 </IfModule>
 
-# 2. FORCE HTTPS & FIX WWW ERROR
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    # If it's NOT https OR it's the WWW version, force it to the clean https://whatchan.co.uk
-    RewriteCond %{HTTPS} off [OR]
-    RewriteCond %{HTTP_HOST} ^www\. [NC]
-    RewriteRule ^(.*)$ https://whatchan.co.uk/$1 [L,R=301]
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow" "expr=%{REQUEST_URI} =~ m#^/(backup|Old%20Files%20not%20in%20use|Not%20Needed)/#"
 </IfModule>
 
-# 3. EXCLUDE THE BULGARIAN FOLDER - This fixes your accessibility issue
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteCond %{REQUEST_URI} ^/bulgarian/ [NC]
-    RewriteRule . - [L]
+# Compression: day pages are up to 215KB of uncompressed HTML.
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript text/xml
+AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+AddOutputFilterByType DEFLATE image/svg+xml application/manifest+json
 </IfModule>
 
-# 4. STANDARD WORDPRESS RULES
-# BEGIN WordPress
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /
-RewriteRule ^index\.php$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.php [L]
+# Caching: immutable media for a year, HTML revalidates hourly.
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType audio/mpeg "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+ExpiresByType text/html "access plus 1 hour"
 </IfModule>
-# END WordPress
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(mp3|mp4|png|jpg|jpeg|ico|svg|webp)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "max-age=3600, must-revalidate"
+</FilesMatch>
+# The service worker must always be revalidated so updates propagate.
+<FilesMatch "^(sw\.js|manifest\.json)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>

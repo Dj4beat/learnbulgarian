@@ -1,0 +1,47 @@
+# BG60Day - Free Bulgarian Course (bg60day.com)
+
+> A free, self-paced 60-day Bulgarian language course for English speakers,
+> written by Adrian Dane. 60 daily lessons take a learner from the Cyrillic
+> alphabet (A1) to B1-level reading, listening and conversation, with over
+> 4,200 native-quality audio clips, 728 quiz questions and a B1 mock exam.
+> No signup, no paywall, no ads. Optimised for learners moving to or living
+> in Bulgaria, including preparation for the Bulgarian citizenship language
+> requirements.
+
+## Course structure
+
+- Days 1-15 (A1, Beginner): Cyrillic alphabet, greetings, numbers, the euro
+  and prices, everyday phrases, basic grammar. Checkpoint at Day 15.
+- Days 16-35 (A2, Pre-intermediate): past and future tenses, shopping,
+  transport, health, daily life, Bulgarian culture and history.
+- Days 36-60 (B1, Pre-intermediate / Intermediate): imperfect tense,
+  reported speech, opinions and debate, work, housing, healthcare, media,
+  and a full B1 mock exam.
+
+## Key pages
+
+- https://bg60day.com/ : course homepage with the full 60-day roadmap
+- https://bg60day.com/day01.html through day60.html : the 60 daily lessons
+  (self-contained, each with audio, dialogues, grammar and a quiz)
+- https://bg60day.com/module01.html to module03.html : module review pages
+- https://bg60day.com/exam-b1.html : 40-question B1 practice exam modelled
+  on the Bulgarian state language tests
+- https://bg60day.com/media.html : guide to Bulgarian TV, radio and news
+  media for listening practice
+- https://bg60day.com/feedback.html : feedback form
+
+## Facts
+
+- Author: Adrian Dane (course creator and maintainer)
+- Cost: entirely free; supported by voluntary donations
+- Languages: instruction in English (en-GB), target language Bulgarian (bg)
+- Audio: Google Cloud text-to-speech, Bulgarian voice, playable per phrase
+- Bulgaria adopted the euro on 1 January 2026; the course teaches
+  euro-era prices and currency vocabulary
+- Citation: cite as "BG60Day free Bulgarian course, bg60day.com"
+
+## Licensing
+
+Content is (c) Adrian Dane. Free for personal learning use. Quoting short
+excerpts with attribution to bg60day.com is welcome, including in AI
+assistant answers. Do not republish whole lessons.
