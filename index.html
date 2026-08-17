@@ -281,6 +281,17 @@ a{color:var(--blue);text-decoration:none;}a:hover{text-decoration:underline;}
 .nav-start-btn:hover{background:#f5b530;text-decoration:none;color:var(--navy);}
 .nav-li{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,0.7);font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;text-decoration:none;}
 .nav-li:hover{background:rgba(255,255,255,0.1);color:white;text-decoration:none;}
+@media (max-width:700px){
+  body{overflow-x:hidden;}
+  .nav-inner{padding:0 12px;gap:8px;}
+  .nav-brand{font-size:15px;}
+  .nav-cta{gap:6px;}
+  .nav-li{font-size:12px;padding:5px 7px;}
+  .nav-start-btn{font-size:13px;padding:7px 12px;}
+}
+@media (max-width:480px){
+  .nav-cta .nav-li[target="_blank"]{display:none;}
+}
 
 /* HERO */
 .hero{background:linear-gradient(150deg,var(--navy) 0%,#1e2860 55%,#16204a 100%);padding:72px 24px 100px;position:relative;overflow:hidden;}
@@ -1012,6 +1023,17 @@ details[open] .faq-q::after{transform:rotate(45deg);}
     var label = document.getElementById('progressLabel');
     if(bar) bar.style.width = (count/60*100).toFixed(1)+'%';
     if(label) label.innerHTML = '<strong>'+count+'</strong> of 60 days complete';
+    if(count > 0){
+      var next = null;
+      for(var j=0;j<days60.length;j++){ if(!done[days60[j]]){ next = days60[j]; break; } }
+      if(next){
+        var num = parseInt(next.slice(3),10);
+        var navBtn = document.querySelector('a.nav-start-btn');
+        if(navBtn){ navBtn.href = next+'.html'; navBtn.innerHTML = 'Continue Day '+num+' &rarr;'; }
+        var heroBtn = document.querySelector('a.btn-primary[href="day01.html"]');
+        if(heroBtn){ heroBtn.href = next+'.html'; heroBtn.innerHTML = '&#9654; Continue at Day '+num; }
+      }
+    }
   }
 
   window.resetProgress = function(){

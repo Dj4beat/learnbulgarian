@@ -519,7 +519,7 @@ p.body-text{font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:14px;
   border-radius:0 var(--r-sm) var(--r-sm) 0;
   font-size:14px;line-height:1.6;color:var(--ink);
 }
-.q-block.answered .q-explanation{display:block;}
+.q-block.answered .q-explanation{display:none;}.q-block.graded .q-explanation{display:block;}
 
 /* Score result panel */
 .exam-result{
@@ -868,6 +868,7 @@ p.body-text{font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:14px;
 <div class="er-score" id="resultScore">–/40</div>
 <div class="er-sub" id="resultSub"></div>
 <div class="er-breakdown" id="resultBreakdown"></div>
+<button class="btn-submit-exam" style="margin-top:18px" onclick="retakeExam()">&#8635; Retake the exam</button>
 </div>
 
 <!-- WHAT TO DO NEXT -->
@@ -1045,6 +1046,7 @@ p.body-text{font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:14px;
     var scoreNum = card.querySelector('.score-num');
     var scoreTxt = card.querySelector('.score-text');
     var markBtn  = card.querySelector('.mark-btn');
+    if(!scoreEl || !scoreNum || !scoreTxt) return; // exam cards are handled by the exam script below
 
     blocks.forEach(function(block){
       var answer = block.dataset.answer;
@@ -1140,30 +1142,40 @@ var answers = {};
 var sectionScores = {grammar:0,vocab:0,readingA:0,readingB:0,culture:0,practical:0};
 var sectionTotals = {grammar:10,vocab:8,readingA:4,readingB:4,culture:8,practical:6};
 
+var submitted = false;
 document.querySelectorAll('.q-block').forEach(function(block, idx) {
   var num = idx + 1;
   block.querySelectorAll('.q-opt').forEach(function(opt) {
+    opt.setAttribute('role','button');
+    opt.setAttribute('tabindex','0');
+    opt.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); opt.click(); }
+    });
     opt.addEventListener('click', function(){
-      if (block.classList.contains('answered')) return;
+      if (submitted) return;
       var chosen = opt.dataset.opt;
-      var correct = block.dataset.answer;
       answers[num] = chosen;
-      block.classList.add('answered');
+      // Neutral selection only; answers are revealed after Submit.
       block.querySelectorAll('.q-opt').forEach(function(o){
-        if (o.dataset.opt === correct) o.style.background = '#e8f5ee';
-        if (o.dataset.opt === correct) o.style.borderColor = '#27ae60';
-        if (o.dataset.opt === chosen && chosen !== correct) {
-          o.style.background = '#fdf0f2';
-          o.style.borderColor = '#8b1a2e';
-        }
+        o.style.background = '';
+        o.style.borderColor = '';
+        o.setAttribute('aria-pressed','false');
       });
+      opt.style.background = '#eef2fb';
+      opt.style.borderColor = '#2a3990';
+      opt.setAttribute('aria-pressed','true');
       var dot = document.getElementById('dot'+num);
-      if (dot) { dot.classList.remove('answered'); dot.classList.add(chosen === correct ? 'correct' : 'wrong'); }
+      if (dot) { dot.classList.add('answered'); dot.classList.remove('correct','wrong'); }
     });
   });
 });
 
 window.submitExam = function(){
+  if (submitted) return;
+  var unanswered = 0;
+  for (var u = 1; u <= 40; u++) { if (!answers[u]) unanswered++; }
+  if (unanswered > 0 && !confirm(unanswered + ' question' + (unanswered === 1 ? ' is' : 's are') + ' unanswered. Submit anyway?')) return;
+  submitted = true;
   var total = 0;
   var sScores = {grammar:0,vocab:0,readingA:0,readingB:0,culture:0,practical:0};
   for (var n = 1; n <= 40; n++) {
@@ -1171,6 +1183,16 @@ window.submitExam = function(){
     if (!block) continue;
     var correct = block.dataset.answer;
     var chosen = answers[n];
+    // Reveal: correct answer green, a wrong pick red, explanation visible.
+    block.classList.add('graded');
+    block.querySelectorAll('.q-opt').forEach(function(o){
+      o.style.background = '';
+      o.style.borderColor = '';
+      if (o.dataset.opt === correct) { o.style.background = '#e8f5ee'; o.style.borderColor = '#27ae60'; }
+      if (o.dataset.opt === chosen && chosen !== correct) { o.style.background = '#fdf0f2'; o.style.borderColor = '#8b1a2e'; }
+    });
+    var dot = document.getElementById('dot'+n);
+    if (dot) { dot.classList.remove('answered'); dot.classList.add(chosen === correct ? 'correct' : 'wrong'); }
     if (chosen === correct) {
       total++;
       var sk = sectionKeys[n];
@@ -1179,9 +1201,11 @@ window.submitExam = function(){
   }
   var pct = Math.round((total/40)*100);
   var pass = total >= 24;
+  clearInterval(timerInterval);
+  if (typeof gtag === 'function') { gtag('event','quiz_complete',{day_page:'exam-b1',score_pct:pct,passed:pass}); }
   var result = document.getElementById('examResult');
   result.classList.add('show');
-  document.getElementById('resultTitle').textContent = pass ? '&#9989; PASS — B1 level achieved' : '&#10060; Not yet — keep studying';
+  document.getElementById('resultTitle').innerHTML = pass ? '&#9989; PASS — B1 level achieved' : '&#10060; Not yet — keep studying';
   document.getElementById('resultTitle').className = 'er-title ' + (pass ? 'pass' : 'fail');
   document.getElementById('resultScore').textContent = total + '/40 (' + pct + '%)';
   var bandText = '';
@@ -1201,6 +1225,27 @@ window.submitExam = function(){
     '<div class="erb-item"><div class="erb-num">'+total+'/40</div><div class="erb-label">Total</div></div>';
   result.scrollIntoView({behavior:'smooth', block:'start'});
   document.getElementById('submitBtn').disabled = true;
+};
+
+window.retakeExam = function(){
+  submitted = false;
+  answers = {};
+  document.querySelectorAll('.q-block').forEach(function(block){
+    block.classList.remove('graded','answered');
+    block.querySelectorAll('.q-opt').forEach(function(o){
+      o.style.background = '';
+      o.style.borderColor = '';
+      o.setAttribute('aria-pressed','false');
+    });
+  });
+  for (var n = 1; n <= 40; n++) {
+    var dot = document.getElementById('dot'+n);
+    if (dot) dot.classList.remove('answered','correct','wrong');
+  }
+  document.getElementById('examResult').classList.remove('show');
+  document.getElementById('submitBtn').disabled = false;
+  window.resetTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
 };
 
 })();
