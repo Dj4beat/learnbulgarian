@@ -1,17 +1,10 @@
 Options -Indexes
-ErrorDocument 404 /404.html
-
-Redirect 301 /module04.html /day16.html
-Redirect 301 /module05.html /day21.html
-Redirect 301 /module06.html /day26.html
-Redirect 301 /module07.html /day31.html
-Redirect 301 /module08.html /day36.html
-Redirect 301 /module09.html /day41.html
-Redirect 301 /module10.html /day46.html
-Redirect 301 /module11.html /day51.html
-Redirect 301 /module12.html /day56.html
-Redirect 301 /module13.html /exam-b1.html
-Redirect 301 /module14.html /media.html
+# The error page path must carry the /bulgarian prefix: bg60day.com/<path>
+# maps to /bulgarian/<path> at the IONOS origin, and an unprefixed path falls
+# into the webspace-root WordPress. Retired module01-14 URLs redirect via
+# stub files (redirect-stubs/) - Redirect/RewriteRule directives for existing
+# filenames get swallowed by the IONOS config merge and must not be used here.
+ErrorDocument 404 /bulgarian/404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -29,18 +22,6 @@ RewriteRule ^ https://bg60day.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://bg60day.com/ [L,R=301]
 
-# Redirect retired module URLs to the closest current lesson page.
-RewriteRule ^module04\.html$ /day16.html [R=301,L]
-RewriteRule ^module05\.html$ /day21.html [R=301,L]
-RewriteRule ^module06\.html$ /day26.html [R=301,L]
-RewriteRule ^module07\.html$ /day31.html [R=301,L]
-RewriteRule ^module08\.html$ /day36.html [R=301,L]
-RewriteRule ^module09\.html$ /day41.html [R=301,L]
-RewriteRule ^module10\.html$ /day46.html [R=301,L]
-RewriteRule ^module11\.html$ /day51.html [R=301,L]
-RewriteRule ^module12\.html$ /day56.html [R=301,L]
-RewriteRule ^module13\.html$ /exam-b1.html [R=301,L]
-RewriteRule ^module14\.html$ /media.html [R=301,L]
 RewriteRule ^module[0-9]+_proof\.html$ - [G,L]
 
 # Retired local/back-up copies should not be indexed as duplicate content.
