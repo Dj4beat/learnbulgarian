@@ -2,7 +2,7 @@
   "name": "BG60Day — Learn Bulgarian in 60 Days",
   "short_name": "BG60Day",
   "description": "A free 60-day Bulgarian course from beginner to CEFR B1, with audio, quizzes and exam prep.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

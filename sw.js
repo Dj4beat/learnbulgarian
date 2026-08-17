@@ -1,26 +1,17 @@
-// BG60Day Service Worker — v1
-const CACHE_NAME = 'bg60day-v1';
+// BG60Day Service Worker — v3
+const CACHE_NAME = 'bg60day-v3';
+const AUDIO_CACHE = 'bg60day-audio-v1';
+const AUDIO_CACHE_LIMIT = 300; // clips (~10MB) — keeps 187MB of audio from filling the origin quota
 
-// Core pages to pre-cache on install
 const PRECACHE = [
+  '/',
   '/index.html',
   '/manifest.json',
-  '/module01.html',
-  '/module02.html',
-  '/module03.html',
-  '/exam-b1.html',
-  '/media.html',
-  '/feedback.html',
   '/icons/icon-192x192.png',
-  '/icons/icon-512x512.png'
+  '/icons/icon-512x512.png',
 ];
 
-// Add all 60 day pages
-for (let d = 1; d <= 60; d++) {
-  PRECACHE.push('/day' + String(d).padStart(2, '0') + '.html');
-}
-
-// Install: pre-cache core pages
+// Install: precache the shell
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -33,39 +24,63 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE_NAME && k !== AUDIO_CACHE).map(k => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
+// Trim the audio cache to the newest AUDIO_CACHE_LIMIT entries
+function trimAudioCache() {
+  return caches.open(AUDIO_CACHE).then(cache =>
+    cache.keys().then(keys => {
+      if (keys.length <= AUDIO_CACHE_LIMIT) return;
+      return Promise.all(keys.slice(0, keys.length - AUDIO_CACHE_LIMIT).map(k => cache.delete(k)));
+    })
+  );
+}
+
 // Fetch strategy:
-//  - HTML: network first, fall back to cache (so updates appear immediately)
-//  - Audio/fonts/icons: cache first, fall back to network (static assets)
-//  - Everything else: network first with cache fallback
+//  - Audio: cache first (capped LRU-ish audio cache)
+//  - Icons/fonts: cache first
+//  - HTML and everything else: network first, cache fallback, then offline shell
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-
-  // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
+  if (event.request.method !== 'GET') return;
 
-  // Audio files: cache first (large, rarely change)
-  if (url.pathname.startsWith('/audio/') || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/')) {
+  if (url.pathname.startsWith('/audio/')) {
     event.respondWith(
-      caches.match(event.request).then(cached => {
-        if (cached) return cached;
-        return fetch(event.request).then(response => {
+      caches.open(AUDIO_CACHE).then(cache =>
+        cache.match(event.request).then(cached => {
+          if (cached) return cached;
+          return fetch(event.request).then(response => {
+            if (response.ok) {
+              cache.put(event.request, response.clone());
+              trimAudioCache();
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/')) {
+    event.respondWith(
+      caches.match(event.request).then(cached =>
+        cached || fetch(event.request).then(response => {
           if (response.ok) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
           }
           return response;
-        });
-      })
+        })
+      )
     );
     return;
   }
 
-  // HTML and everything else: network first
   event.respondWith(
     fetch(event.request)
       .then(response => {
@@ -75,6 +90,20 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request).then(cached => {
+          if (cached) return cached;
+          // Offline fallback: cached homepage for navigations, real error otherwise
+          if (event.request.mode === 'navigate') {
+            return caches.match('/index.html').then(home =>
+              home || new Response('Offline — please reconnect to load this page.', {
+                status: 503,
+                headers: { 'Content-Type': 'text/plain' },
+              })
+            );
+          }
+          return new Response('', { status: 504 });
+        })
+      )
   );
 });

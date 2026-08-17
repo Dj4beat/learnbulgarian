@@ -1,4 +1,5 @@
 Options -Indexes
+ErrorDocument 404 /404.html
 
 Redirect 301 /module04.html /day16.html
 Redirect 301 /module05.html /day21.html
