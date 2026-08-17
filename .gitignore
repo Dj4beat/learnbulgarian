@@ -16,3 +16,6 @@ secrets.json
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Rendered videos (YouTube uploads, not deployed)
+videos/
