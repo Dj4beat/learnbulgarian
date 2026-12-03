@@ -57,7 +57,7 @@ def fetch(url, timeout=30, retries=2):
 
 
 def fetch_json(url, timeout=30):
-    return json.loads(fetch(url, timeout=timeout))
+    return json.loads(fetch(url, timeout=timeout), strict=False)
 
 
 def sitemap_urls(xml_text):
@@ -129,6 +129,7 @@ class PageMeta(HTMLParser):
         self.h1 = ""
         self.jsonld = []
         self.paragraphs = []
+        self.descriptions = []
         self._stack = []
         self._buf = []
         self._in_title = self._in_h1 = self._in_ld = self._in_p = False
@@ -149,6 +150,8 @@ class PageMeta(HTMLParser):
             key = (a.get("name") or a.get("property") or a.get("itemprop") or "").lower()
             if key and "content" in a and key not in self.meta:
                 self.meta[key] = a["content"]
+            if key in ("description", "og:description", "twitter:description") and a.get("content"):
+                self.descriptions.append(a["content"])
         elif tag == "link" and "canonical" in a.get("rel", "").lower():
             self.canonical = a.get("href", "")
         elif tag == "h1" and not self.h1:
@@ -215,7 +218,14 @@ def parse_page(text):
     nodes = jsonld_nodes(p.jsonld)
     published = modified = ""
     ld_entities = []
+    ld_types = []
+    ld_people = []
     for n in nodes:
+        t = n.get("@type")
+        t = t if isinstance(t, list) else [t] if isinstance(t, str) else []
+        ld_types.extend(t)
+        if any(x in ("Person", "Athlete") for x in t) and isinstance(n.get("name"), str):
+            ld_people.append(n["name"])
         published = published or iso_date(n.get("datePublished", ""))
         modified = modified or iso_date(n.get("dateModified", ""))
         for key in ("about", "mentions"):
@@ -224,16 +234,22 @@ def parse_page(text):
                 if isinstance(item, dict) and isinstance(item.get("name"), str):
                     ld_entities.append(item["name"])
     m = p.meta
+    junk = re.compile(r"(\.\.\.|…)\s*$|›|written by|last updated", re.I)
+    good = [clean_text(d) for d in p.descriptions if not junk.search(clean_text(d))]
+    paras = [x for x in p.paragraphs if not junk.search(x)]
+    best_desc = good[0] if good else (paras[0] if paras else clean_text(m.get("description", "")))
     return {
         "title": clean_text(m.get("og:title") or p.title or p.h1),
         "html_title": clean_text(p.title),
         "h1": p.h1,
-        "description": clean_text(m.get("description") or m.get("og:description") or ""),
+        "description": best_desc,
         "canonical": p.canonical,
         "robots": m.get("robots", "").lower(),
         "published": published or iso_date(m.get("article:published_time", "")),
         "modified": modified or iso_date(m.get("article:modified_time", "") or m.get("og:updated_time", "")),
         "ld_entities": ld_entities,
+        "ld_types": ld_types,
+        "ld_people": ld_people,
         "first_para": p.paragraphs[0] if p.paragraphs else "",
     }
 
@@ -279,7 +295,9 @@ ENTITY_STOP = {
     "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
     "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
     "four", "five", "six", "seven", "eight", "nine", "ten", "twenty", "starter", "templates", "blocks",
-    "studio", "pro", "plus", "standard", "premium", "basic", "day", "week", "module", "lesson", "let",
+    "studio", "plus", "standard", "premium", "basic", "day", "week", "module", "lesson", "let",
+    "coverage", "history", "format", "event", "events", "women", "men", "season", "slam", "slams", "uk tv coverage",
+    "channel", "channels", "schedule", "game", "games", "match", "matches", "ultimate", "profile", "guides",
 }
 
 
@@ -296,8 +314,8 @@ def guess_entities(*texts, limit=8):
                 continue  # a lone capitalised word opening a sentence is usually not a name
             words = []
             for w in phrase.split():
-                if re.search(r"['’]s$", w):  # "Runway's Gen-4.5" -> "Runway"
-                    words.append(w[:-2])
+                if re.search(r"['’]s$", w) and not re.match(r"(Law|Act|Day|Cup|Rule|Trophy|Park|Road)\b", phrase.split(w, 1)[1].strip()):
+                    words.append(w[:-2])  # "Runway's Gen-4.5" -> "Runway", but "Awaab's Law" stays whole
                     break
                 words.append(w)
                 if w.endswith(".") and not re.fullmatch(r"(?:[A-Z]\.)+|St\.|Mr\.|Dr\.", w):
@@ -422,8 +440,16 @@ SUGGEST_STOP = ENTITY_STOP | {
 }
 
 
+def stem(t):
+    """Crude stemming so 'residence' meets 'residency' and 'pensions' meets 'pension'."""
+    if len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
+        t = t[:-1]
+    return t[:6]
+
+
 def tokens(text):
-    return [t for t in re.findall(r"[\wЀ-ӿ']+", (text or "").lower()) if len(t) > 2 and t not in SUGGEST_STOP and not t.isdigit()]
+    return [stem(t) for t in re.findall(r"[\wЀ-ӿ']+", (text or "").lower())
+            if len(t) > 2 and t not in SUGGEST_STOP and not t.isdigit()]
 
 
 def suggest(index_path, draft_text, top=8, include_stale=False, self_url="", self_slug=""):
@@ -469,12 +495,14 @@ def suggest(index_path, draft_text, top=8, include_stale=False, self_url="", sel
                 if t in tf:
                     score += weight * math.log(1 + n / df[t]) * min(tf[t], 4) ** 0.5
         for ent in e["entities"]:
-            if len(ent) > 3 and ent.lower() in draft_plain:
-                score += 4.0
+            if len(ent) > 3 and re.search(r"\b" + re.escape(ent.lower()) + r"\b", draft_plain):
+                score += 12.0 if " " in ent else 6.0
                 reasons.append(ent)
         if not score:
             continue
         score /= (1 + len(d["summary"]) / 40) ** 0.5
+        if d["topic"] & set(tf):
+            score *= 1.5  # same subject area as the draft (for example the same sport)
         when = e["updated"] or e["date"]
         if when:
             try:
